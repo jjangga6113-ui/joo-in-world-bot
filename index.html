@@ -82,8 +82,8 @@
     background:
       radial-gradient(1200px 300px at 50% 0%, #FCFDFE 0%, rgba(252,253,254,0) 70%);
   }
-  /* keeps a short conversation near the composer without clipping a long one */
-  .chat::before{content:"";flex:1 1 auto;min-height:4px}
+  /* keeps a short conversation centred and lets a long one scroll normally */
+  .chat::before,.chat::after{content:"";flex:1 1 0;min-height:0}
   .chat::-webkit-scrollbar{width:8px}
   .chat::-webkit-scrollbar-thumb{background:#DCE4ED;border-radius:8px}
 
