@@ -388,7 +388,7 @@
   }
 
   function nextChips(key) {
-    var others = OPENERS.filter(function (o) { return o.id !== key; });
+    var others = OPENERS.filter(function (o) { return o.id !== key && o.id !== "feedback"; });
     return others.map(function (o) {
       return { label: shortLabel(o.id), run: function () { pick(o.id); } };
     }).concat([{ label: "Feedback / guide request", primary: true, run: function () { startFeedback({}); } }]);
@@ -630,9 +630,8 @@
     typing(function () {
       addBot(
         "<p>Got it — thank you.</p>" +
-        "<p>Your note is in the editor's queue" + (ref ? ' as <span class="ref">' + esc(ref) + "</span>" : "") + ". " +
-        "Guide updates ship in batches, so a fix can take a little while." +
-        (ref ? "" : "") + "</p>" +
+        "<p>Your note is in the editor's queue" + (ref ? ".</p><p><span class=\"ref\">" + esc(ref) + "</span></p><p>" : ".</p><p>") +
+        "Guide updates ship in batches, so a fix can take a little while.</p>" +
         '<p class="note">If you left an email, it is used only to reply about this note.</p>',
         "donecard"
       );
