@@ -82,6 +82,8 @@
     background:
       radial-gradient(1200px 300px at 50% 0%, #FCFDFE 0%, rgba(252,253,254,0) 70%);
   }
+  /* keeps a short conversation near the composer without clipping a long one */
+  .chat::before{content:"";flex:1 1 auto;min-height:4px}
   .chat::-webkit-scrollbar{width:8px}
   .chat::-webkit-scrollbar-thumb{background:#DCE4ED;border-radius:8px}
 
@@ -181,7 +183,7 @@
   .fine{
     flex:0 0 auto;text-align:center;font-size:11.5px;color:#93A3B4;padding:0 16px 8px;background:#fff;line-height:1.5;
   }
-  .fine a{color:#7B8DA0}
+  .fine a{color:#7B8DA0;white-space:nowrap}
 
   /* feedback form card */
   .formcard{max-width:min(100%,384px)}
@@ -255,7 +257,7 @@
       <div class="mark" aria-hidden="true">J</div>
       <div class="who">
         <b>JOO IN WORLD</b>
-        <span>Guide Desk · questions, guides &amp; feedback</span>
+        <span>Guide Desk</span>
       </div>
       <button class="ghost" id="restart" type="button">Start over</button>
     </header>
@@ -274,7 +276,7 @@
       </button>
     </form>
 
-    <div class="fine">Answers come from our published Korea guides. <a href="https://jjangga6113-kopae.wordpress.com/" target="_blank" rel="noopener">Back to JOO IN WORLD</a></div>
+    <div class="fine">Answers from our published Korea guides · <a href="https://jjangga6113-kopae.wordpress.com/" target="_blank" rel="noopener">JOO IN WORLD</a></div>
   </div>
 </div>
 
@@ -448,7 +450,8 @@
     addBot(
       '<p class="lead">Hi — this is the guide desk for JOO IN WORLD.</p>' +
       "<p>Ask me about the airport run into Seoul, transport cards, or your first 24 hours. " +
-      "If a guide is missing, wrong, or out of date, tell me and it goes straight to the editor.</p>"
+      "If a guide is missing, wrong, or out of date, tell me and it goes straight to the editor.</p>" +
+      '<p class="note">Pick one below, or type your own question.</p>'
     );
     setChips(OPENERS.map(function (o) {
       return { label: o.label, primary: !!o.primary, run: function () { pick(o.id); } };
